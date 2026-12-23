@@ -1,0 +1,535 @@
+MULTI-DISEASE DATASET VALIDATION REPORT
+======================================================================
+
+======================================================================
+DATASET: Heart Disease
+======================================================================
+
+DATASET DIMENSIONS
+Rows: 303
+Columns: 14
+
+COLUMN NAMES
+['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach', 'exang', 'oldpeak', 'slope', 'ca', 'thal', 'num']
+
+DUPLICATE COLUMNS
+[]
+
+DATA TYPES
+age           int64
+sex           int64
+cp            int64
+trestbps      int64
+chol          int64
+fbs           int64
+restecg       int64
+thalach       int64
+exang         int64
+oldpeak     float64
+slope         int64
+ca          float64
+thal        float64
+num           int64
+
+MISSING VALUES
+ca      4
+thal    2
+Total missing cells: 6
+
+DUPLICATE RECORDS
+0
+
+TARGET VALIDATION
+Target column: num
+
+Original target distribution:
+num
+0    164
+1     55
+2     36
+3     35
+4     13
+
+Normalized target distribution:
+num
+0    164
+1    139
+Invalid target values: 0
+
+CLASS DISTRIBUTION
+Negative: 164
+Positive: 139
+
+CATEGORICAL FEATURES
+[]
+
+======================================================================
+DATASET: Diabetes
+======================================================================
+
+DATASET DIMENSIONS
+Rows: 768
+Columns: 9
+
+COLUMN NAMES
+['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age', 'Outcome']
+
+DUPLICATE COLUMNS
+[]
+
+DATA TYPES
+Pregnancies                   int64
+Glucose                       int64
+BloodPressure                 int64
+SkinThickness                 int64
+Insulin                       int64
+BMI                         float64
+DiabetesPedigreeFunction    float64
+Age                           int64
+Outcome                       int64
+
+MISSING VALUES
+No missing values found.
+Total missing cells: 0
+
+DUPLICATE RECORDS
+0
+
+TARGET VALIDATION
+Target column: Outcome
+
+Original target distribution:
+Outcome
+0    500
+1    268
+
+Normalized target distribution:
+Outcome
+0    500
+1    268
+Invalid target values: 0
+
+CLASS DISTRIBUTION
+Negative: 500
+Positive: 268
+
+CATEGORICAL FEATURES
+[]
+
+DIABETES ZERO-VALUE INSPECTION
+Glucose: 5 zero values
+BloodPressure: 35 zero values
+SkinThickness: 227 zero values
+Insulin: 374 zero values
+BMI: 11 zero values
+
+======================================================================
+DATASET: Kidney Disease
+======================================================================
+
+DATASET DIMENSIONS
+Rows: 400
+Columns: 25
+
+COLUMN NAMES
+['age', 'bp', 'sg', 'al', 'su', 'rbc', 'pc', 'pcc', 'ba', 'bgr', 'bu', 'sc', 'sod', 'pot', 'hemo', 'pcv', 'wbcc', 'rbcc', 'htn', 'dm', 'cad', 'appet', 'pe', 'ane', 'class']
+
+DUPLICATE COLUMNS
+[]
+
+DATA TYPES
+age      float64
+bp       float64
+sg       float64
+al       float64
+su       float64
+rbc          str
+pc           str
+pcc          str
+ba           str
+bgr      float64
+bu       float64
+sc       float64
+sod      float64
+pot      float64
+hemo     float64
+pcv      float64
+wbcc     float64
+rbcc     float64
+htn          str
+dm           str
+cad          str
+appet        str
+pe           str
+ane          str
+class        str
+
+MISSING VALUES
+age        9
+bp        12
+sg        47
+al        46
+su        49
+rbc      152
+pc        65
+pcc        4
+ba         4
+bgr       44
+bu        19
+sc        17
+sod       87
+pot       88
+hemo      52
+pcv       71
+wbcc     106
+rbcc     131
+htn        2
+dm         2
+cad        2
+appet      1
+pe         1
+ane        1
+Total missing cells: 1012
+
+DUPLICATE RECORDS
+0
+
+TARGET VALIDATION
+Target column: class
+
+Original target distribution:
+class
+ckd       248
+notckd    150
+ckd\t       2
+
+Normalized target distribution:
+class
+1    250
+0    150
+Invalid target values: 0
+
+CLASS DISTRIBUTION
+Negative: 150
+Positive: 250
+
+CATEGORICAL FEATURES
+['rbc', 'pc', 'pcc', 'ba', 'htn', 'dm', 'cad', 'appet', 'pe', 'ane', 'class']
+
+rbc
+rbc
+normal      201
+NaN         152
+abnormal     47
+
+pc
+pc
+normal      259
+abnormal     76
+NaN          65
+
+pcc
+pcc
+notpresent    354
+present        42
+NaN             4
+
+ba
+ba
+notpresent    374
+present        22
+NaN             4
+
+htn
+htn
+no     251
+yes    147
+NaN      2
+
+dm
+dm
+no      260
+yes     137
+NaN       2
+\tno      1
+
+cad
+cad
+no     364
+yes     34
+NaN      2
+
+appet
+appet
+good    317
+poor     82
+NaN       1
+
+pe
+pe
+no     323
+yes     76
+NaN      1
+
+ane
+ane
+no     339
+yes     60
+NaN      1
+
+class
+class
+ckd       248
+notckd    150
+ckd\t       2
+
+======================================================================
+DATASET: Liver Disease
+======================================================================
+
+DATASET DIMENSIONS
+Rows: 583
+Columns: 11
+
+COLUMN NAMES
+['Age', 'Gender', 'TB', 'DB', 'Alkphos', 'Sgpt', 'Sgot', 'TP', 'ALB', 'A/G Ratio', 'Selector']
+
+DUPLICATE COLUMNS
+[]
+
+DATA TYPES
+Age            int64
+Gender           str
+TB           float64
+DB           float64
+Alkphos        int64
+Sgpt           int64
+Sgot           int64
+TP           float64
+ALB          float64
+A/G Ratio    float64
+Selector       int64
+
+MISSING VALUES
+A/G Ratio    4
+Total missing cells: 4
+
+DUPLICATE RECORDS
+13
+
+TARGET VALIDATION
+Target column: Selector
+
+Original target distribution:
+Selector
+1    416
+2    167
+
+Normalized target distribution:
+Selector
+1    416
+0    167
+Invalid target values: 0
+
+CLASS DISTRIBUTION
+Negative: 167
+Positive: 416
+
+CATEGORICAL FEATURES
+['Gender']
+
+Gender
+Gender
+Male      441
+Female    142
+
+======================================================================
+DATASET: Parkinson's Disease
+======================================================================
+
+DATASET DIMENSIONS
+Rows: 195
+Columns: 24
+
+COLUMN NAMES
+['name', 'MDVP:Fo', 'MDVP:Fhi', 'MDVP:Flo', 'MDVP:Jitter', 'MDVP:Jitter_Abs', 'MDVP:RAP', 'MDVP:PPQ', 'Jitter:DDP', 'MDVP:Shimmer', 'MDVP:Shimmer_dB', 'Shimmer:APQ3', 'Shimmer:APQ5', 'MDVP:APQ', 'Shimmer:DDA', 'NHR', 'HNR', 'RPDE', 'DFA', 'spread1', 'spread2', 'D2', 'PPE', 'status']
+
+DUPLICATE COLUMNS
+[]
+
+DATA TYPES
+name                   str
+MDVP:Fo            float64
+MDVP:Fhi           float64
+MDVP:Flo           float64
+MDVP:Jitter        float64
+MDVP:Jitter_Abs    float64
+MDVP:RAP           float64
+MDVP:PPQ           float64
+Jitter:DDP         float64
+MDVP:Shimmer       float64
+MDVP:Shimmer_dB    float64
+Shimmer:APQ3       float64
+Shimmer:APQ5       float64
+MDVP:APQ           float64
+Shimmer:DDA        float64
+NHR                float64
+HNR                float64
+RPDE               float64
+DFA                float64
+spread1            float64
+spread2            float64
+D2                 float64
+PPE                float64
+status               int64
+
+MISSING VALUES
+No missing values found.
+Total missing cells: 0
+
+DUPLICATE RECORDS
+0
+
+TARGET VALIDATION
+Target column: status
+
+Original target distribution:
+status
+1    147
+0     48
+
+Normalized target distribution:
+status
+1    147
+0     48
+Invalid target values: 0
+
+CLASS DISTRIBUTION
+Negative: 48
+Positive: 147
+
+CATEGORICAL FEATURES
+['name']
+
+PARKINSON'S SUBJECT VALIDATION
+Subject identifier: name
+Total recordings: 195
+Unique recording identifiers: 195
+Unique subjects: 32
+Missing subject IDs: 0
+
+Recordings per subject:
+subject_id
+S01    6
+S02    6
+S04    6
+S05    6
+S06    6
+S07    6
+S08    6
+S10    6
+S13    6
+S16    6
+S17    6
+S18    6
+S19    6
+S20    6
+S21    7
+S22    6
+S24    6
+S25    6
+S26    6
+S27    7
+S31    6
+S32    6
+S33    6
+S34    6
+S35    7
+S37    6
+S39    6
+S42    6
+S43    6
+S44    6
+S49    6
+S50    6
+
+Subjects with inconsistent disease labels: 0
+
+Subjects per disease class:
+status
+1    24
+0     8
+
+STRATIFIED GROUPED FIVE-FOLD READINESS
+PASSED: Each class has at least 5 independent subjects.
+Five-fold grouped stratification is feasible based on group counts.
+Subject identifier validation: PASSED
+
+======================================================================
+DATASET: Lung Cancer DEMO
+======================================================================
+
+DATASET DIMENSIONS
+Rows: 1000
+Columns: 15
+
+COLUMN NAMES
+['age', 'gender', 'smoking', 'yellow_fingers', 'anxiety', 'chronic_disease', 'fatigue', 'allergy', 'wheezing', 'alcohol_consuming', 'coughing', 'shortness_of_breath', 'swallowing_difficulty', 'chest_pain', 'lung_cancer']
+
+DUPLICATE COLUMNS
+[]
+
+DATA TYPES
+age                      int64
+gender                   int64
+smoking                  int64
+yellow_fingers           int64
+anxiety                  int64
+chronic_disease          int64
+fatigue                  int64
+allergy                  int64
+wheezing                 int64
+alcohol_consuming        int64
+coughing                 int64
+shortness_of_breath      int64
+swallowing_difficulty    int64
+chest_pain               int64
+lung_cancer              int64
+
+MISSING VALUES
+No missing values found.
+Total missing cells: 0
+
+DUPLICATE RECORDS
+1
+
+TARGET VALIDATION
+Target column: lung_cancer
+
+Original target distribution:
+lung_cancer
+1    717
+0    283
+
+Normalized target distribution:
+lung_cancer
+1    717
+0    283
+Invalid target values: 0
+
+CLASS DISTRIBUTION
+Negative: 283
+Positive: 717
+
+CATEGORICAL FEATURES
+[]
+
+IMPORTANT DISCLAIMER
+SYNTHETIC DEMONSTRATION DATA ONLY.
+NOT REAL PATIENT DATA.
+NOT CLINICALLY VALIDATED.
+MUST NOT BE USED FOR MEDICAL DECISIONS.
+
+======================================================================
+DATASET VALIDATION COMPLETED
+======================================================================
