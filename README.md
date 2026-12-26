@@ -51,3 +51,8 @@ Implemented:
 - HTML and CSS
 - SQLite
 - Git and GitHub
+
+## Project Documentation
+
+- [Complete Project Report (Markdown)](docs/Project_Report.md)
+- [Download Project Report (Word)](docs/Project_Report.docx)
