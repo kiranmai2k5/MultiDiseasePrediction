@@ -89,7 +89,7 @@
 
     {% for field in fields %}
 
-        <label>{{ field }}</label>
+        <label>{{ "Gender" if field|lower in ["gender", "sex"] else field|replace("_", " ")|title }}</label>
 
         {% if disease == "lung" and field == "age" %}
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+</head>
+<body>
+    <h1>Prediction History</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Date</th>
+            <th>Disease</th>
+            <th>Result</th>
+            <th>Model</th>
+            <th>Probability</th>
+        </tr>
+
+        {% for row in history %}
+        <tr>
+            <td>{{ row['created_at'] }}</td>
+            <td>{{ row['disease'] }}</td>
+            <td>{{ row['result'] }}</td>
+            <td>{{ row['model_name'] }}</td>
+            <td>
+                {% if row['probability'] is not none %}
+                    {{ (row['probability'] * 100)|round(2) }}%
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>

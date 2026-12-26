@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Comparison</title>
+    <style>
+        body { font-family: Arial; background: #f4f6fb; padding: 30px; text-align: center; }
+        h1 { color: #263568; }
+        table { width: 95%; margin: 30px auto; border-collapse: collapse; background: white; }
+        th, td { padding: 14px; border: 1px solid #ddd; }
+        th { background: #263568; color: white; }
+        tr:nth-child(even) { background: #eef2fa; }
+        a { color: #3449a3; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>ML Model Performance Comparison</h1>
+    <p>Performance of selected models across six diseases</p>
+
+    <table>
+        <tr>
+            <th>Disease</th>
+            <th>Selected Model</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+        </tr>
+        {% for row in results %}
+        <tr>
+            <td>{{ row.dataset }}</td>
+            <td>{{ row.selected_model }}</td>
+            <td>{{ "%.2f"|format(row.test_accuracy * 100) }}%</td>
+            <td>{{ "%.2f"|format(row.test_precision * 100) }}%</td>
+            <td>{{ "%.2f"|format(row.test_recall * 100) }}%</td>
+            <td>{{ "%.2f"|format(row.test_f1 * 100) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/">Back to Home</a>
+</body>
+</html>

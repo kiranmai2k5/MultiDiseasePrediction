@@ -55,6 +55,19 @@ fields = {
 def home():
     return render_template("index.html")
 
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html", diseases=diseases)
+
+
+@app.route("/comparison")
+def comparison():
+    import pandas as pd
+    results = pd.read_csv("reports/final_model_results.csv").to_dict("records")
+    return render_template("comparison.html", results=results)
+
+
 @app.route("/predict/<disease>")
 def predict(disease):
     if disease not in diseases:
@@ -204,6 +217,21 @@ def submit(disease):
         app.logger.exception("Prediction failed")
         return "Unable to generate prediction. Please check the server logs.", 500
 
+    import sqlite3
+
+    with sqlite3.connect("predictions.db") as conn:
+        conn.execute(
+            """INSERT INTO prediction_history
+            (disease, result, model_name, probability)
+            VALUES (?, ?, ?, ?)""",
+            (
+                diseases[disease],
+                prediction_result["result"],
+                prediction_result["model_name"],
+                prediction_result.get("probability")
+            )
+        )
+
     return render_template(
         "submission.html",
         disease_name=diseases[disease],
@@ -213,4 +241,16 @@ def submit(disease):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+
+@app.route("/history")
+def history():
+    import sqlite3
+    with sqlite3.connect("predictions.db") as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT * FROM prediction_history ORDER BY id DESC"
+        ).fetchall()
+    return render_template("history.html", history=rows)
 

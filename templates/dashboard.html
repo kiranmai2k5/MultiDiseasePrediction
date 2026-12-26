@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Multi Disease Prediction</title>
+    <style>
+        body { font-family: Arial; background: #f4f6fb; text-align: center; padding: 30px; }
+        h1 { color: #263568; }
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: 30px auto; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 3px 10px #ddd; }
+        a { display: inline-block; margin: 10px; color: #3449a3; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Multi-Disease Prediction Dashboard</h1>
+    <p>Machine Learning Based Health Risk Prediction System</p>
+    <div class="container">
+        {% for key, name in diseases.items() %}
+        <div class="card">
+            <h2>{{ name }}</h2>
+            <a href="{{ url_for('predict', disease=key) }}">Predict Now</a>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</body>
+</html>
