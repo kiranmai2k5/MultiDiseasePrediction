@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #173b65;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .result {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .prediction {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+
+        .probability {
+            font-size: 18px;
+        }
+
+        .details {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .row {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .note {
+            color: #b45b00;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Prediction Results</h1>
+
+    <h2>{{ disease_name }}</h2>
+
+    <div class="result">
+
+        <h3>Machine Learning Prediction</h3>
+
+        <p class="prediction">
+            {{ prediction_result.result }}
+        </p>
+
+        {% if prediction_result.probability is not none %}
+        <p class="probability">
+            Model probability for positive class:
+            <strong>{{ prediction_result.probability }}%</strong>
+        </p>
+        {% endif %}
+
+        <p>
+            Model Used: {{ prediction_result.model_name }}
+        </p>
+
+    </div>
+
+    <h3>Submitted Patient Details</h3>
+
+    <div class="details">
+
+        {% for field, value in submitted_data.items() %}
+
+        <div class="row">
+            <strong>{{ field }}:</strong> {{ value }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="note">
+        Academic demonstration only. Not a medical diagnosis.
+        Predictions are not clinically validated.
+    </p>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

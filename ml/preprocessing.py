@@ -272,6 +272,8 @@ def load_and_split(dataset_name, data_dir="data", test_size=0.2, random_state=42
         "dataset_name": dataset_name,
         "X_train": X_train_processed,
         "X_test": X_test_processed,
+        "X_train_raw": X_train.copy(),
+        "X_test_raw": X_test.copy(),
         "y_train": y_train.to_numpy(),
         "y_test": y_test.to_numpy(),
         "preprocessor": preprocessor,
